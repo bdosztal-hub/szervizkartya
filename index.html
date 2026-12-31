@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OPAUiA9LsySOZCUs502eVQqFO78uLoYVjbLUI1c/6EE='; style-src 'sha256-RWrIZLC7YpuauSVOO24cxawGFWWvijuBnACNIT6RxRs='; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="light dark">
+<title>Szervizkártya</title>
+<style>:root, :host { --bg: #e9edf0; --panel: #fbfcfd; --line: #c6ced6; --text: #171d23; --muted: #4c5763; --accent: #0b62c9; --warn: #a94c00; --warn-bg: #fdebd8; --bad: #b8232a; --bad-bg: #fbe1e2; --ok: #1c7a3f; --ok-bg: #dcf2e3; --none: #dde4ea; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root, :host { --bg: #14171b; --panel: #1b1f25; --line: #333b46; --text: #f2f5f8; --muted: #a9b3bf; --accent: #6caeff; --warn: #f79433; --warn-bg: #3a2614; --bad: #ff7d80; --bad-bg: #3d1c1f; --ok: #4cc77a; --ok-bg: #16331f; --none: #2c333d; } }
+body { margin: 0; background: var(--bg); }
+.tkc { box-sizing: border-box; max-width: 620px; min-height: 100%; margin: 0 auto; padding: 18px 16px 32px; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, 'Segoe UI', Roboto, sans-serif; overflow-wrap: anywhere; -webkit-text-size-adjust: 100%; }
+.tkc * { box-sizing: border-box; }
+.tkc h1, .tkc h2, .tkc h3, .tkc p, .tkc ul { margin: 0; padding: 0; } .tkc ul { list-style: none; }
+.tkc h1 { font-size: 24px; line-height: 1.2; font-weight: 650; } .tkc h2 { font-size: 18px; margin: 28px 0 10px; font-weight: 650; } .tkc h3 { font-size: 17px; line-height: 1.3; font-weight: 650; }
+.tkc .shop { color: var(--muted); font-size: 15px; margin-bottom: 14px; } .tkc .muted { color: var(--muted); } .tkc .small { font-size: 14px; }
+.tkc .plate { display: table; margin-bottom: 10px; padding: 3px 14px; background: #f4f6f8; color: #12171c; border: 1px solid #aab4be; border-left: 9px solid #1f4fa8; border-radius: 4px; font: 650 25px/1.35 Bahnschrift, 'Roboto Condensed', system-ui, sans-serif; letter-spacing: 1px; white-space: nowrap; }
+.tkc button { font: inherit; color: inherit; cursor: pointer; }
+.tkc .pick { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+.tkc .pick button { min-height: 44px; padding: 0 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; font-weight: 600; } .tkc .pick button[aria-pressed='true'] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.tkc .state { margin-top: 16px; padding: 13px 16px; border-radius: 8px; background: var(--none); } .tkc .state b { display: block; font-size: 18px; line-height: 1.35; font-weight: 650; }
+.tkc .state.ok { background: var(--ok-bg); } .tkc .state.ok b { color: var(--ok); } .tkc .state.soon { background: var(--warn-bg); } .tkc .state.soon b { color: var(--warn); } .tkc .state.overdue { background: var(--bad-bg); } .tkc .state.overdue b { color: var(--bad); }
+.tkc .box { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 0 16px; } .tkc .box > * + * { border-top: 1px solid var(--line); } .tkc .box > * { padding: 13px 0; }
+.tkc .next { margin-top: 12px; padding: 13px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+.tkc .due .t { display: inline-block; margin-top: 5px; padding: 1px 8px; border-radius: 4px; font-size: 14px; font-weight: 600; background: var(--none); color: var(--muted); } .tkc .due .t.ok { background: var(--ok-bg); color: var(--ok); } .tkc .due .t.soon { background: var(--warn-bg); color: var(--warn); } .tkc .due .t.overdue { background: var(--bad-bg); color: var(--bad); }
+.tkc .svc li { position: relative; padding-left: 16px; } .tkc .svc li::before { content: ''; position: absolute; left: 2px; top: .65em; width: 5px; height: 5px; border-radius: 50%; background: var(--muted); } .tkc .svc ul { margin-top: 6px; } .tkc .svc .parts { margin-top: 8px; font-size: 15px; } .tkc .say { margin-top: 8px; white-space: pre-line; } .tkc .say b { font-weight: 600; }
+.tkc .more, .tkc .call { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin-top: 12px; padding: 8px 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); font-weight: 600; text-decoration: none; color: var(--text); } .tkc .call { background: #0b62c9; border-color: #0b62c9; color: #fff; }
+.tkc .foot { margin-top: 28px; } .tkc .foot .muted { margin-top: 12px; text-align: center; } .tkc .msg { margin-top: 18vh; text-align: center; } .tkc .msg p { margin-top: 10px; color: var(--muted); } .tkc .msg .more { margin-top: 22px; } .tkc :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body><div id="app" class="tkc"><noscript>A szervizkártya megnyitásához engedélyezze a JavaScriptet a böngészőben.</noscript></div>
+<script type="module">
+// A kártya kirajzolása. Ugyanez fut az ügyfél telefonján (a lapba ágyazva) és a program előnézetében, ezért nincs importja.
+// Adat kizárólag textContent-tel kerül a lapra.
+const RANK = { overdue: 0, soon: 1, ok: 2, none: 3 };
+const MON = ['jan.', 'febr.', 'márc.', 'ápr.', 'máj.', 'jún.', 'júl.', 'aug.', 'szept.', 'okt.', 'nov.', 'dec.'];
+const DAY = ['vasárnap', 'hétfő', 'kedd', 'szerda', 'csütörtök', 'péntek', 'szombat'];
+const h = (tag, cls, text, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== null && text !== undefined) e.textContent = String(text); for (const k of kids) if (k) e.append(k); return e; };
+const parts = (s) => String(s || '').slice(0, 10).split('-').map(Number);
+const date = (s) => { const [y, m, d] = parts(s); return m ? `${y}. ${MON[m - 1]} ${d}.` : ''; };
+const dayNo = (s) => { const [y, m, d] = parts(s); return Date.UTC(y, m - 1, d) / 86400000; };
+const km = (n) => (typeof n === 'number' ? `${String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0')}\u00a0km` : '');
+const join = (a, sep) => a.filter(Boolean).join(sep);
+
+/** Az esedékesség a megnyitás napján: a dátumos tétel a közzététel óta is lejárhatott. */
+function itemStatus(it, today, soonDays) {
+  let s = RANK[it.status] === undefined ? 'none' : it.status;
+  if (it.date) { const left = dayNo(it.date) - dayNo(today); const d = left < 0 ? 'overdue' : left <= soonDays ? 'soon' : 'ok'; if (RANK[d] < RANK[s]) s = d; }
+  return s;
+}
+function vehicleView(v, data, today) {
+  const f = document.createDocumentFragment(); const soonDays = data.soon_days === undefined ? 30 : data.soon_days;
+  const items = v.items.map((i) => ({ ...i, s: itemStatus(i, today, soonDays) })).sort((a, b) => RANK[a.s] - RANK[b.s] || (a.date || '9').localeCompare(b.date || '9'));
+  const n = (s) => items.filter((i) => i.s === s).length; const bad = n('overdue'); const soon = n('soon');
+  f.append(h('div', 'plate', v.plate), h('h1', '', v.name), h('p', 'muted', join([v.year, v.odometer ? `${km(v.odometer)}${v.odometer_date ? ` (${date(v.odometer_date)})` : ''}` : ''], ' · ')));
+  const booked = v.next && v.next.start.slice(0, 10) >= today; const idea = n('none'); const have = 'Már van egyeztetett időpont, ott megbeszélhető.';
+  const [cls, title, text] = bad ? ['overdue', bad > 1 ? `${bad} munka esedékessége lejárt` : 'Egy munka esedékessége lejárt', booked ? have : 'Kérjen időpontot a műhelytől.'] : soon ? ['soon', soon > 1 ? `${soon} munka hamarosan esedékes` : 'Egy munka hamarosan esedékes', booked ? have : 'Érdemes időpontot egyeztetni.'] : idea ? ['', idea > 1 ? `${idea} javasolt munka` : 'Egy javasolt munka', 'Az időpontja a műhellyel egyeztethető.'] : items.length ? ['ok', 'Minden rendben', 'Most nincs esedékes karbantartás.'] : ['', 'Nincs előírt karbantartás', 'A műhely még nem rögzített esedékes munkát.'];
+  f.append(h('div', `state ${cls}`, null, h('b', '', title), h('span', '', text)));
+  if (booked) { const [y, m, d] = parts(v.next.start); f.append(h('div', 'next', null, h('div', 'muted small', 'Következő időpont'), h('h3', '', `${MON[m - 1]} ${d}., ${DAY[new Date(y, m - 1, d).getDay()]}, ${v.next.start.slice(11, 16)}`), h('div', '', v.next.title))); }
+  const list = (label, rows, okText) => {
+    if (!rows.length) return;
+    const LABEL = { overdue: 'Lejárt', soon: 'Hamarosan', ok: okText, none: 'Javasolt' };
+    f.append(h('h2', '', label), h('div', 'box due', null, ...rows.map((i) => { const due = join([date(i.date), km(i.km)], ' vagy '); return h('div', '', null, h('h3', '', i.name), h('div', 'muted', due ? `Esedékes: ${due}${i.date && typeof i.km === 'number' ? ', amelyik előbb eljön' : ''}` : 'Időpont egyeztetés szerint'), h('span', `t ${i.s}`, LABEL[i.s])); })));
+  };
+  list('Szükséges munkák', items.filter((i) => i.once), 'Tervezhető'); list('Karbantartások', items.filter((i) => !i.once), 'Rendben');
+  f.append(h('h2', '', 'Elvégzett javítások'));
+  if (!v.services.length) f.append(h('p', 'muted', 'Még nincs rögzített javítás.'));
+  else {
+    const row = (s) => h('div', '', null, h('div', 'muted small', join([date(s.date), km(s.km)], ' · ')), h('h3', '', s.title),
+      s.tasks.length && h('ul', '', null, ...s.tasks.map((t) => h('li', '', t))),
+      s.parts.length && h('p', 'parts muted', `Alkatrészek: ${s.parts.map((p) => `${p.name} (${String(p.qty).replace('.', ',')} ${p.unit})`).join(', ')}`),
+      s.note && h('p', 'say', null, h('b', '', 'Megjegyzés: '), s.note));
+    const box = h('div', 'box svc'); const FIRST = 6; box.append(...v.services.slice(0, FIRST).map(row)); f.append(box);
+    if (v.services.length > FIRST) { const b = h('button', 'more', `További ${v.services.length - FIRST} javítás`); b.type = 'button'; b.onclick = () => { box.append(...v.services.slice(FIRST).map(row)); b.remove(); }; f.append(b); }
+  }
+  return f;
+}
+function renderCard(root, data, today) {
+  const draw = (at) => {
+    root.textContent = ''; const shop = data.workshop;
+    if (shop.name) root.append(h('p', 'shop', shop.name));
+    if (data.owner) root.append(h('p', 'muted', data.owner));
+    if (data.vehicles.length > 1) root.append(h('div', 'pick', null, ...data.vehicles.map((v, i) => { const b = h('button', '', v.plate); b.type = 'button'; b.setAttribute('aria-pressed', String(i === at)); b.onclick = () => draw(i); return b; })));
+    if (data.vehicles[at]) root.append(vehicleView(data.vehicles[at], data, today)); else root.append(h('p', 'muted', 'Ehhez a kártyához most nem tartozik autó.'));
+    const foot = h('div', 'foot'); if (data.message) foot.append(h('p', 'say', data.message));
+    const tel = String(shop.phone || '').replace(/[^\d+]/g, '');
+    if (tel) { const a = h('a', 'call', `Hívás: ${shop.phone}`); a.href = `tel:${tel}`; foot.append(a); }
+    if (data.updated) foot.append(h('p', 'muted small', `Frissítve: ${date(data.updated)} ${data.updated.slice(11, 16)}`));
+    root.append(foot);
+  };
+  draw(0);
+}
+
+// A telefonon futó rész: a hivatkozás kulcsával feloldja és kirajzolja a kártyát. A render.js után, azzal egy modulban fut.
+const root = document.getElementById('app');
+const localDay = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const bytes = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+let shown = ''; let run = 0;
+function message(title, text, retry) {
+  shown = ''; root.textContent = ''; const box = h('div', 'msg', null, h('h1', '', title), text && h('p', '', text));
+  if (retry) { const b = h('button', 'more', 'Újra'); b.type = 'button'; b.onclick = load; box.append(b); }
+  root.append(box);
+}
+async function load() {
+  const mine = ++run; const m = /^#([\w-]{16})\.([\w-]{22})$/.exec(location.hash);
+  if (!m) { message('Érvénytelen kártya', 'A hivatkozás hiányos. Érintse újra a telefont a kártyához, vagy kérjen segítséget a műhelytől.'); return; }
+  const [, id, key] = m; message('Betöltés…'); let r;
+  // Sima http címen (műhely Wi-Fi) nincs WebCrypto, ott a program maga oldja fel az adatot
+  const plain = !(window.crypto && crypto.subtle);
+  try { r = plain ? await fetch(`p/${id}`, { method: 'POST', headers: { 'x-card-key': key }, cache: 'no-store' }) : await fetch(`d/${id}.json?${Date.now()}`, { cache: 'no-store' }); } catch (e) { if (mine === run) message('Nincs kapcsolat', 'Ellenőrizze az internetet, majd próbálja újra.', true); return; }
+  if (mine !== run) return;
+  if (r.status === 404) { message('Ez a kártya nem érhető el', 'Lehet, hogy a műhely visszavonta, vagy még nem tette közzé. Kérjen segítséget a műhelytől.', true); return; }
+  if (!r.ok) { message('Most nem tölthető be', 'Várjon egy percet, majd próbálja újra.', true); return; }
+  try {
+    let data = await r.json();
+    if (!plain) {
+      const k = await crypto.subtle.importKey('raw', bytes(key), 'AES-GCM', false, ['decrypt']);
+      data = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(data.iv), additionalData: new TextEncoder().encode(id) }, k, bytes(data.data))));
+    }
+    if (mine !== run) return;
+    shown = localDay(); renderCard(root, data, shown);
+  } catch (e) { if (mine === run) message('Érvénytelen kártya', 'A kártya adatai nem olvashatók. Kérjen új kártyát a műhelytől.'); }
+}
+window.addEventListener('hashchange', load);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && shown && shown !== localDay()) load(); });
+load();
+</script>
+</body>
+</html>

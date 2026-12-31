@@ -1,0 +1,2 @@
+# szervizkartya
+Digitális szervizkártyák (TITKÁRNŐ)
